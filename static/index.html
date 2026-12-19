@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="top">
+  <button class="brand" data-go="library" title="Library">Lector</button>
+  <nav id="mainnav">
+    <button data-go="library">Library</button>
+    <button data-go="words">Words</button>
+    <button data-go="settings">Settings</button>
+  </nav>
+  <div id="readerbar" hidden>
+    <button id="tocBtn" class="ghost" title="Chapters">☰</button>
+    <div class="rtitle"><span id="rBook"></span><span id="rChapter"></span></div>
+    <div class="tools">
+      <label class="toggle" title="Color words by case"><input type="checkbox" id="optCases"> Cases</label>
+      <label class="toggle" title="Show an English translation under each line"><input type="checkbox" id="optTrans"> Translation</label>
+      <button id="fontDown" class="ghost" title="Smaller text">A−</button>
+      <button id="fontUp" class="ghost" title="Larger text">A+</button>
+      <button id="marksBtn" class="ghost" title="Your highlights, notes and bookmarks in this book (B bookmarks the top line)">🔖 Marks</button>
+      <button class="ghost" data-go="words" title="Your saved words">★ Words</button>
+      <button id="prepBtn" class="ghost" title="Analyze ahead of time">Prepare…</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="library" class="view">
+    <div class="libhead">
+      <div>
+        <h1>Library</h1>
+        <p class="muted">Hover any word to see what it is and what it means here. Click a word to pin it, save it or ask about it.</p>
+      </div>
+      <button id="addBtn" class="primary">+ Add a book</button>
+    </div>
+    <div id="shelf"></div>
+  </section>
+
+  <section id="reader" class="view" hidden>
+    <aside id="toc" hidden></aside>
+    <div id="page">
+      <div id="legend"></div>
+      <article id="text"></article>
+      <div id="chapnav"></div>
+      <div id="margin"></div>
+    </div>
+  </section>
+
+  <section id="words" class="view" hidden>
+    <div class="libhead">
+      <div><h1>Saved words</h1><p class="muted">Words you saved while reading, with the line you met them in.</p></div>
+      <a id="csvBtn" class="button" href="/api/vocab.csv">Export for Anki (CSV)</a>
+    </div>
+    <div id="wordlist"></div>
+  </section>
+
+  <section id="settings" class="view" hidden></section>
+</main>
+
+<div id="pop" hidden></div>
+<div id="selbar" hidden>
+  <button class="sw" data-color="yellow" title="Highlight yellow"></button><button class="sw" data-color="green" title="Highlight green"></button><button class="sw" data-color="blue" title="Highlight blue"></button><button class="sw" data-color="pink" title="Highlight pink"></button>
+  <button data-act="note">✎ Note</button><button data-act="bookmark">🔖 Bookmark</button><button data-act="clear" title="Remove highlights here">✕</button>
+</div>
+<div id="modal" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast" hidden></div>
+<script src="/static/i18n-tr.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/app.js"></script>
+  <script src="/static/update.js"></script>
+</body>
+</html>

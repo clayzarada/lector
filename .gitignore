@@ -1,0 +1,20 @@
+# the reader's own library, keys and local environment
+data/
+data_*/
+.env
+.venv/
+__pycache__/
+*.lector
+*.lector.tmp
+.claude/
+
+# Android build output and local settings
+android/**/build/
+android/.gradle/
+android/.jtmp/
+android/local.properties
+
+# Mac app builds (made by .github/workflows/release.yml)
+build/
+dist/
+*.spec
