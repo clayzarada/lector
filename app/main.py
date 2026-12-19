@@ -16,7 +16,7 @@ from pydantic import BaseModel
 
 from . import analyze, db, dictionary, pack, phone, sources, text as T, update
 
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 app = FastAPI(title="Lector")
 STATIC = db.ROOT / "static"
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

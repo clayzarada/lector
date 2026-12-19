@@ -3,8 +3,7 @@
     LECTOR_DATA=data_ece python tools/make_pack.py out.lector 1 14 15
 
 With no book ids it lists the library's books. The library is only read: a snapshot is taken first (SQLite's
-backup), so a library that is busy (a batch still writing analyses) is fine. For Ece's starter library, name the
-file Lector-kutuphane.lector and attach it to the GitHub release (gh release upload vX.Y.Z Lector-kutuphane.lector).
+backup), so a library that is busy (a batch still writing analyses) is fine. To publish books to the Turkish copies use tools/publish_books.py instead.
 """
 import sqlite3
 import sys

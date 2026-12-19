@@ -74,7 +74,7 @@
   }
 
   async function watchStarter() {
-    let s, shown = false;
+    let s, shown = false, idle = 0;
     for (;;) {
       try { s = await get("/api/starter"); } catch { return; }
       if (!s) return;
@@ -83,11 +83,12 @@
         el.textContent = s.status || "…";
         shown = true;
       } else {
-        if (!shown && !s.error) return;  // nothing was downloading when the page opened
+        // nothing downloading yet: the check starts with the app, so give it a few seconds before giving up
+        if (!shown && !s.error) { if (++idle > 8) return; await new Promise(r => setTimeout(r, 1000)); continue; }
         const el = box("starterNotice");
         el.textContent = "";
         const msg = document.createElement("span");
-        msg.textContent = s.error ? s.error : L.done(s.books);
+        msg.textContent = s.error ? s.error : (s.books ? L.done(s.books) : (s.status || L.done(0)));
         if (s.error) msg.style.color = "var(--acc)";
         el.append(msg, closeBtn(el));
         if (!s.error) {

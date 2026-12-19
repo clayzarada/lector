@@ -127,6 +127,18 @@ def import_pack(path, progress=print):
         for n, (bid, title, author, lang, kind, source, added) in enumerate(books, 1):
             key = ((title or "").strip().casefold(), (author or "").strip().casefold())
             if key in have:
+                # Already here: add any analyses this copy is missing (the book may have been prepared further).
+                mid = c.execute("SELECT id FROM main.books WHERE lower(trim(title))=? AND lower(trim(author))=?",
+                                key).fetchone()
+                if mid:
+                    c.execute("BEGIN IMMEDIATE")
+                    c.execute("INSERT OR IGNORE INTO main.analysis(seg_id, data, model, created) "
+                              "SELECT ms.id, a.data, a.model, COALESCE(a.created, CURRENT_TIMESTAMP) "
+                              "FROM p.analysis a JOIN p.segs s ON s.id=a.seg_id JOIN p.chapters ch ON ch.id=s.chapter_id "
+                              "JOIN main.chapters mc ON mc.book_id=? AND mc.idx=ch.idx "
+                              "JOIN main.segs ms ON ms.chapter_id=mc.id AND ms.idx=s.idx AND ms.text=s.text "
+                              "WHERE ch.book_id=?", (mid[0], bid))
+                    c.execute("COMMIT")
                 skipped.append(title)
                 continue
             progress(f"Adding {title} ({n}/{len(books)})")
