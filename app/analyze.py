@@ -224,7 +224,18 @@ def analyze_chunk(chapter_id, start, end, segs=None, lang=None):
             return saved(chapter_id, start, end)
         lang = lang or book_of_chapter(chapter_id)["lang"]
         model, effort = model_effort()
-        lines = call(lang, part, segs[max(0, start - 3):start], segs[end + 1:end + 3], model, effort)
+        try:
+            lines = call(lang, part, segs[max(0, start - 3):start], segs[end + 1:end + 3], model, effort)
+        except AIError as e:
+            if "too long" not in str(e) or end <= start:
+                raise
+            # The answer ran out of room (Turkish answers are longer): do the passage in two halves.
+            mid = (start + end) // 2
+            for a, b in ((start, mid), (mid + 1, end)):
+                sub = segs[a:b + 1]
+                if len(saved_ids([s["id"] for s in sub])) < len(sub):
+                    store(sub, call(lang, sub, segs[max(0, a - 3):a], segs[b + 1:b + 3], model, effort), model, lang)
+            return saved(chapter_id, start, end)
         store(part, lines, model, lang)
         return saved(chapter_id, start, end)
     finally:
